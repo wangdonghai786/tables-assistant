@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>表格小助理 · Excel Studio</title>
+  <meta name="theme-color" content="#241b20">
+  <meta name="description" content="表格小助理网页版：打开 Excel，清洗、筛选、统计、透视、模板、报表，全部在浏览器本地完成。">
+  <link rel="icon" href="assets/img/app_icon.ico">
+  <link rel="apple-touch-icon" href="assets/img/app_icon.ico">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-theme="rose" data-dark="1">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">表</div>
+        <div class="brand-text"><b>表格小助理</b><span>EXCEL STUDIO</span></div>
+      </div>
+      <button class="btn primary" id="btnOpen" title="打开 Excel / CSV（Ctrl+O）"><span>📂</span> 打开表格</button>
+      <button class="btn ghost" id="btnHome" title="回到首页">首页</button>
+      <select class="sheet-select" id="sheetSelect" disabled title="切换工作表"></select>
+      <div class="sep"></div>
+      <button class="icon-btn" id="btnUndo" title="撤销（Ctrl+Z）" disabled>↶</button>
+      <button class="icon-btn" id="btnRedo" title="还原（Ctrl+Shift+Z）" disabled>↷</button>
+      <div class="top-actions">
+        <span class="top-file" id="topFile">还没有打开文件</span>
+        <button class="btn small" id="btnSave" title="下载当前工作簿（Ctrl+S）">保存</button>
+        <button class="btn small" id="btnSaveAs">另存</button>
+        <button class="btn small" id="btnExport">导出 CSV</button>
+        <button class="btn small accent" id="btnReport">报表导出</button>
+        <button class="btn small" id="btnTheme">配色</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <aside class="sidebar">
+        <div class="side-scroll">
+          <div class="side-group">
+            <div class="side-label">常用</div>
+            <button class="side-btn" data-act="filterSort"><i>⛃</i>筛选与排序</button>
+            <button class="side-btn" data-act="cleaning"><i>🧼</i>数据清洗</button>
+            <button class="side-btn" data-act="stats"><i>Σ</i>计算与统计</button>
+            <button class="side-btn" data-act="summary"><i>≡</i>底部一键汇总行</button>
+            <button class="side-btn" data-act="beautify"><i>✧</i>一键美化排版</button>
+          </div>
+          <div class="side-group">
+            <div class="side-label">一键整理</div>
+            <button class="side-btn" data-act="dedupe"><i>⧉</i>删除重复行</button>
+            <button class="side-btn" data-act="deleteEmpty"><i>⌫</i>删除整行全空</button>
+            <button class="side-btn" data-act="reheader"><i>⇡</i>重新识别表头</button>
+            <button class="side-btn" data-act="findReplace"><i>🔎</i>查找替换</button>
+          </div>
+          <div class="side-group">
+            <div class="side-label">更多</div>
+            <div class="side-hint">透视、条件统计、计算列都在这里。</div>
+            <button class="side-btn" data-act="pivot"><i>🧩</i>交叉透视表</button>
+            <button class="side-btn" data-act="condStat"><i>🧮</i>条件统计（SUMIF）</button>
+            <button class="side-btn" data-act="calcColumn"><i>＋</i>新增计算列</button>
+            <button class="side-btn" data-act="rowMath"><i>÷</i>行内四则运算</button>
+            <button class="side-btn" data-act="columnStats"><i>Σ</i>列统计</button>
+            <button class="side-btn" data-act="typeConvert"><i>⇄</i>列类型转换</button>
+            <button class="side-btn" data-act="batchEdit"><i>✎</i>批量编辑选中区域</button>
+            <button class="side-btn dim" data-act="moreMenu"><i>⚙</i>打开工具菜单…</button>
+          </div>
+        </div>
+        <div class="side-foot">
+          <div class="row">
+            <button class="btn small" data-act="templates">模板库</button>
+            <button class="btn small" data-act="guide">使用指南</button>
+          </div>
+          <div class="row">
+            <button class="btn small" data-act="backgrounds">背景设置</button>
+            <button class="btn small" data-act="appearance">配色</button>
+          </div>
+          <button class="btn small wide" id="btnSetName">称呼：任俊荣</button>
+        </div>
+      </aside>
+
+      <div class="content">
+        <!-- 首页 -->
+        <section class="home" id="homePage">
+          <div class="home-bg" id="homeBg"></div>
+          <div class="home-wrap">
+            <div class="home-inner">
+              <div class="greet">
+                <div class="greet-left">
+                  <h1 id="homeGreeting">早上好，<em>任俊荣</em></h1>
+                  <p id="homeSub">今天想把哪张表收拾干净？打开一个 Excel，剩下的交给小助理。</p>
+                </div>
+                <div class="greet-date"><b id="homeDate">12 月 8 日</b><span id="homeWeek">星期二</span></div>
+              </div>
+
+              <div class="home-card">
+                <div class="open-row">
+                  <button class="open-btn" id="btnOpenHome"><span class="big">＋</span>打开一张表格</button>
+                  <div class="open-meta">
+                    <b>支持 .xlsx / .xls / .csv</b>
+                    <span>多工作表、标题行、两行表头都能自动识别</span>
+                  </div>
+                </div>
+                <div class="drop-hint" id="dropZone">
+                  <span>也可以把文件拖到这里，松手就开始读表。</span>
+                  <span class="fmt"><span>xlsx</span><span>xls</span><span>csv</span></span>
+                </div>
+                <div class="recent-row" id="recentLine"></div>
+              </div>
+
+              <div class="feature-grid">
+                <div class="feature">
+                  <div class="ico">🧼</div>
+                  <b>数据清洗</b>
+                  <p>去空格、补缺失、删重复、找异常、规范列名，五类脏数据一次过一遍。</p>
+                </div>
+                <div class="feature">
+                  <div class="ico">Σ</div>
+                  <b>计算与统计</b>
+                  <p>汇总、分组、分布、透视，合计行自动跳过，不会把结果算两遍。</p>
+                </div>
+                <div class="feature">
+                  <div class="ico">📄</div>
+                  <b>报表导出</b>
+                  <p>封面、明细、图表、结论，生成能直接交出去的 xlsx 或 PDF。</p>
+                </div>
+              </div>
+
+              <div class="tip-strip"><b>今日提示</b><span id="homeTip">表头识别错了，不用手动改，点左侧「重新识别表头」就好。</span></div>
+
+              <div class="home-foot">
+                <span>打开就能用，不用装软件，Windows / Mac 浏览器都行。</span>
+                <div class="links">
+                  <button data-act="templates">45 套模板</button>
+                  <button data-act="guide">使用指南</button>
+                  <button data-act="backgrounds">换背景</button>
+                  <button data-act="appearance">换配色</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 表格页 -->
+        <section class="table-page" id="tablePage" style="display:none">
+          <div class="table-toolbar">
+            <div class="search-wrap">
+              <span class="search-ico">🔎</span>
+              <input class="search-input" id="searchInput" placeholder="在表里找内容，回车定位" autocomplete="off">
+              <button class="btn small" id="searchNext" style="position:absolute;right:6px;top:4px;height:30px">下一个</button>
+              <span class="search-count" id="searchCount" style="right:76px"></span>
+            </div>
+            <span class="toolbar-spacer"></span>
+            <button class="btn small" id="tbDedupe">去重</button>
+            <button class="btn small" id="tbEmpty">删空行</button>
+            <button class="btn small" id="tbSummary">汇总行</button>
+            <button class="btn small" id="tbHeader">重识表头</button>
+            <button class="btn small accent" id="tbBeautify">美化</button>
+          </div>
+          <div class="view-banner" id="viewBanner"></div>
+          <div class="sheet-tabs" id="sheetTabs"></div>
+          <div class="grid-wrap">
+            <div class="grid-head">
+              <div class="head-gutter" id="headGutter">行</div>
+              <div class="head-cells" id="headCells"></div>
+            </div>
+            <div class="grid-body" id="gridBody">
+              <div class="grid-canvas" id="gridCanvas"><div class="grid-rows" id="gridRows"></div></div>
+              <div class="empty-grid" id="gridEmpty" style="display:none">
+                <div><div style="font-size:34px;margin-bottom:8px">🗂️</div><b style="font-size:15px">这张表还没有数据</b><p class="tiny muted" style="margin:8px 0 0">打开一个文件，或者按「＋」新建工作表。</p></div>
+              </div>
+            </div>
+            <div class="statusbar" id="statusBar"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.txt" style="display:none" multiple>
+
+  <script src="assets/vendor/cpexcel.js"></script>
+  <script src="assets/vendor/xlsx.bundle.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/grid.js"></script>
+  <script src="assets/js/tools.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
