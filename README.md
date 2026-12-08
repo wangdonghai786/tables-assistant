@@ -7,8 +7,10 @@
 直接打开在线地址即可：
 
 ```
-https://wangdonghai786.github.io/tables-assistant/
+https://wangdonghai786.github.io/manyi/tables-app/
 ```
+
+代码仓库：<https://github.com/wangdonghai786/tables-assistant>
 
 点「打开表格」选择 `.xlsx` / `.xls` / `.csv`，或把文件拖进首页的虚线框。
 
